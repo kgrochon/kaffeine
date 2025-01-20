@@ -1,0 +1,71 @@
+.slider-container {
+    width: 137px;
+    height: 82px;
+    transform: rotate(90deg);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+  
+  .slider {
+    width: 100%;
+    z-index: 10;
+    height: 3px;
+    -webkit-appearance: none; /* Removes default styling in WebKit browsers */
+    appearance: none; /* Ensures cross-browser compatibility */
+    border-radius: 5px; /* Rounded track */
+    stroke: 3px;
+    background: #000;
+    opacity: 1;
+  }
+  
+  /* Thumb (slider handle) */
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Removes default styling */
+    appearance: none;
+    width: 16px; /* Width of the thumb */
+    height: 47px; /* Height of the thumb */
+    background: var(--red); /* Thumb color */
+    border-radius: 5px;
+    border: 3px solid black; /* Optional border */
+    opacity: 1;
+    cursor: pointer; /* Changes cursor to pointer */
+    /* transform: translateY(-18px) */
+  }
+  
+
+  /* For Firefox */
+  .slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: orange;
+    border-radius: 50%;
+    border: 2px solid #333;
+    cursor: pointer;
+  }
+  
+  .slider::-moz-range-thumb:hover {
+    background: yellow;
+  }
+
+
+.ticks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    align-items: center;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.tick {
+    width: 2px;
+    height: 20px;
+    background-color: black;
+    border-radius: 5px;
+    margin: auto;
+}
