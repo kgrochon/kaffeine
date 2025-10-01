@@ -3,8 +3,9 @@ import { Canvas } from '@react-three/fiber';
 import WaveControls from './WaveControls';
 import { DiscoLights } from './DiscoLights';
 import { Color } from 'three';
+import { Rain } from './RainDrops';
 
-const ThreeCanvas = () => {
+const ThreeCanvas = ({mode} : {mode: number}) => {
     const canvasContainerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -27,27 +28,29 @@ const ThreeCanvas = () => {
 
     return (
         <div
-            ref={canvasContainerRef} className={"three-canvas"}>
+            ref={canvasContainerRef} className={"three-div"}>
             <Canvas
-                style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 0,
-                    width: '100vw',
-                    height: '100vh',
-                    zIndex: -1, // Ensure it stays in the background
-                    backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background
-                }}
-                camera={{ position: [0, 10, 30], fov: 50 }}
+                className={"three-canvas"}
+                camera={{ position: [0, 0, 20], fov: 50 }}
                 gl={{
                     alpha: true, // Allow transparency in the canvas
                 }}
-                onCreated={({ scene }) => {
-                    scene.background = new Color(0x000000); // Black background
-                }}
+                // onCreated={({ scene }) => {
+                //     scene.background = new Color(0x000000); // Black background
+                // }}
             >
-                <DiscoLights />
-                {/* <WaveControls /> */}
+                { mode === 1 ? 
+                <>
+                    <DiscoLights sphereRadius={1} zValue={10} speed={.1} />
+                    <DiscoLights sphereRadius={1} zValue={0} speed={.5} />
+                </> :
+                mode === 2 ?
+                <>
+                    <Rain numRaindrops={50} />
+                </> :
+                null}
+
+                <WaveControls />
                 </Canvas>
         </div>
     );

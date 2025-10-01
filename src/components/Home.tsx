@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { CodeSkills, ToolSkills, TopicSkills } from "../util/data";
 import Page from "./Page";
-import Kat from "./images/kat.svg";
 const nickNames = ["Katherine.", "Kat.", "Kafrin.", "Rat."];
 
 export const Home = () => {
@@ -69,20 +68,18 @@ export const Home = () => {
       </div>
       <div className="bio-content">
         <p>
-          I’m a software engineer based in Metro Detroit. I love experimenting
-          with the web, drawing on paper and pixels, and picking apart
-          architecture in software and suburban homes.
+          I’m a software engineer based in metro Detroit. I love categorization, architecture, and scaling. 
         </p>
         <br />
         <p>
-          I work at Alchemie Solutions, an ed-tech startup, based in Troy, MI.
-          We create intuitive learning tools with a focus on user interaction
-          and emphasis on accessibility.
+          I work at Alchemie Solutions, an ed-tech startup, based in Troy, MI. 
+          We create intuitive learning tools with a focus on user interaction and emphasis on accessibility.
         </p>
+        <svg role="img"><title>Hello</title></svg>
         <br />
         <p>I’m keen on learning.</p>
       </div>
-      <div className="skills-content">
+      <div id="skills" className="skills-content">
         <h3>REPERTOIRE</h3>
         <div className="skill-lists">
           <ul className="skill-list">
@@ -100,20 +97,6 @@ export const Home = () => {
               <li key={index}>{s}</li>
             ))}
           </ul>
-        </div>
-        <div className="kat">
-          <img className="head" src={Kat} alt="Kat Body" />
-          <div className="body"> </div>
-          <div className="right-arm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="87" height="147" viewBox="0 0 87 147" fill="none">
-              <path d="M84.5 2.5L3 84L84.5 144.5" stroke="#E34944" strokeWidth="6" strokeLinejoin="round"/>
-            </svg>
-          </div>
-          <div className="left-arm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="110" height="109" viewBox="0 0 110 109" fill="none">
-              <path d="M3 106L91 103L106.037 21V3.5" stroke="#E34944" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
         </div>
       </div>
       

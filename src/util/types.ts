@@ -13,3 +13,9 @@ export interface PageProps {
     children: ReactNode;
     name: string;
 }
+
+export type UnderlineType = {
+    width: number;
+    left: number;
+    visible: boolean;
+}

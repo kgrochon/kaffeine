@@ -15,6 +15,11 @@ const Slider: React.FC<SliderComponentProps> = ({ onChange }) => {
     }
   };
 
+  // const handlePointerUp = () => {
+  //   console.log(sliderValue)
+  //   setSliderValue(Math.round(sliderValue / 15) * 15)
+  // }
+
   return (
     <>
       <div className="slider-container">
@@ -43,6 +48,7 @@ const Slider: React.FC<SliderComponentProps> = ({ onChange }) => {
         max="100"
         value={sliderValue}
         onChange={handleSliderChange}
+        // onPointerUp={handlePointerUp}
         className="slider"
       />
     </div>

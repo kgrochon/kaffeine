@@ -1,0 +1,26 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    width: 200px;
+    height: 200px;
+    background-color: #333;
+    padding: 5px;
+}
+
+.grid-cell {
+width: 20px;
+height: 20px;
+background-color: gray;
+border: 1px solid #444;
+}
+
+.frog {
+background-color: green;
+}
+
+.frogger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
